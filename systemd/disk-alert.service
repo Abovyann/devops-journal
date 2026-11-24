@@ -1,0 +1,7 @@
+[Unit]
+Description=Automated disk usage alert check
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/mnt/c/Users/narek.abovyan/Desktop/devops-journal/devops-journal/scripts/disk_alert.sh 50
