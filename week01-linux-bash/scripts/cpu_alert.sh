@@ -10,7 +10,7 @@ json_file="$1"
 threshold="$2"
 
 if [[ ! -s "$json_file" ]]; then
-    echo "Error: File $1 does not exist or is empty" 1>&2
+    echo "Error: File $json_file does not exist or is empty" 1>&2
     exit 2
 fi
 
