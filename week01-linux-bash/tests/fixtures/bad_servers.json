@@ -1,0 +1,7 @@
+{
+  "region": "eu-central-1",
+  "servers": [
+    {"name": "web-1", "ip": "10.0.1.10", "state": "running", "cpu": 72, "tags": {"env": "prod"}},
+    {"name": "web-2", "ip": "10.0.1.11", "state": "stopped", "cpu": 0,  "tags": {"env": "prod"}},
+    {"name": "db-1",  "ip": "10.0.2.20", "state": "running", "cpu": 91, "tags": {"env": "prod"}},
+    {"name": "dev-1", "ip": "10.0.3.30", "state": "runn
