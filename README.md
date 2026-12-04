@@ -1,4 +1,4 @@
-# DevOps in 12 Weeks: Learning Journal
+# DevOps Learning Journal
 
 This is my hands-on journal following a 12-week junior DevOps roadmap, at my own pace. Built in public.
 Every script, unit file and config here was written, broken on purpose and debugged by me.
