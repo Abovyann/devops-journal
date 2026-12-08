@@ -24,5 +24,14 @@ Day spent on topics skipped earlier (SSH, jq, xargs) and on cleaning up the repo
 - **Broke:** pushed a branch without committing (Total 0); mixed a feature into a "reorganize" commit, then split it.
 - **Found**: backup.sh writes the archive next to the dest folder; Persistent=true does nothing with OnUnitActiveSec.
 
+## 2026-12-07 – 2026-12-08
+- **Built: health_report.sh: CPU (load per core) and memory checks, xeit codes 0/1/2.**
+- **Learned: xargs (-n1, -t, -P, -print0 / -0); awk printf (%d, %.2f, %%); comparing decimals in awk.**
+- **Broke: 'load1=$(read -r ...)' ran read in a subshell and the load was always 0. Fixed with 'read -r load1 _ < /proc/loadavg'.**
+- **Broke: CPU check was comparing the rounded value 0.00 and never warned. Fixed by comparing raw numbers**
+- **Next: disk check, failed services, systemd timer**
+
+
+
 ## Next
 - xargs, server health report project.
