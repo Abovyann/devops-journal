@@ -7,10 +7,16 @@ up="$(uptime -s) ($(uptime -p))"
 
 LOAD_WARN="${LOAD_WARN:-1.0}"
 MEM_WARN="${MEM_WARN:-80}"
+DISK_WARN="${DISK_WARN:-80}"
 warnings=0
 
 if [[ ! "$MEM_WARN" =~ ^[0-9]+$ ]]; then
     echo "MEM_WARN must be a whole number" 1>&2
+    exit 2
+fi
+
+if [[ ! "$DISK_WARN" =~ ^[0-9]+$ ]]; then
+    echo "$DISK_WARN must be a whole number"
     exit 2
 fi
 
@@ -38,10 +44,25 @@ check_memory() {
     fi
 }
 
+check_disk() {
+    local fs type size used avail use_pct mount pct
+    while read -r fs type size used avail use_pct mount; do
+	[[ "$mount" == /usr/lib/wsl/* ]] && continue
+	pct="${use_pct%\%}"
+	if [[ "$pct" -gt "$DISK_WARN" ]]; then
+	    echo "Disk    WARNING    $mount used=$pct% (limit: $DISK_WARN)" 1>&2
+	    warnings=$((warnings + 1))
+	else
+	    echo "Disk    OK    $mount used=$pct%"
+	fi
+    done < <(df -PT -x tmpfs -x devtmpfs -x overlay -x rootfs | tail -n +2)
+}
+
 echo "Health report for $host at $current_date"
 echo "Uptime: $up"
 check_cpu
 check_memory
+check_disk
 
 if [[ "$warnings" -gt 0 ]]; then
     exit 1
