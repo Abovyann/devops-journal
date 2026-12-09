@@ -1,0 +1,9 @@
+[Unit]
+Description=15 minute timer for health-report
+
+[Install]
+WantedBy=timers.target
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
