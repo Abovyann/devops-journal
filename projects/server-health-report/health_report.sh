@@ -58,11 +58,23 @@ check_disk() {
     done < <(df -PT -x tmpfs -x devtmpfs -x overlay -x rootfs | tail -n +2)
 }
 
+check_services() {
+    local service_name
+    service_name=$(systemctl --failed --no-legend --plain | awk '{print $1}' | tr '\n' ' ')
+    if [[ -z "$service_name" ]]; then
+	echo "Services    OK    no failed units"
+    else
+	echo "Services    WARNING    failed: $service_name"
+	warnings=$((warnings + 1))
+    fi
+}
+
 echo "Health report for $host at $current_date"
 echo "Uptime: $up"
 check_cpu
 check_memory
 check_disk
+check_services
 
 if [[ "$warnings" -gt 0 ]]; then
     exit 1
