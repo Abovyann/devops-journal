@@ -29,7 +29,7 @@ check_cpu() {
 	echo "CPU    WARNING    load/core=$per_core (limit: $LOAD_WARN)"
 	warnings=$((warnings + 1))
     else
-	echo "CPU    OK    load/core=$per_core"
+	echo "CPU    OK    load=$load1 cores=$cores load/core=$per_core"
     fi
 }
 
