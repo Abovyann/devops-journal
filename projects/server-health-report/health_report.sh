@@ -16,7 +16,7 @@ if [[ ! "$MEM_WARN" =~ ^[0-9]+$ ]]; then
 fi
 
 if [[ ! "$DISK_WARN" =~ ^[0-9]+$ ]]; then
-    echo "$DISK_WARN must be a whole number, got '$DISK_WARN'" 1>&2
+    echo "DISK_WARN must be a whole number, got '$DISK_WARN'" 1>&2
     exit 2
 fi
 
