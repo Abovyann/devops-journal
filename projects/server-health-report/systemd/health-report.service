@@ -4,3 +4,4 @@ Description=Report of disk, memory, cpu usages and service failures
 [Service]
 Type=oneshot
 ExecStart=/usr/local/bin/health_report.sh
+SuccessExitStatus=1
