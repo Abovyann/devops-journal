@@ -11,12 +11,12 @@ DISK_WARN="${DISK_WARN:-80}"
 warnings=0
 
 if [[ ! "$MEM_WARN" =~ ^[0-9]+$ ]]; then
-    echo "MEM_WARN must be a whole number" 1>&2
+    echo "MEM_WARN must be a whole number, got '$MEM_WARN'" 1>&2
     exit 2
 fi
 
 if [[ ! "$DISK_WARN" =~ ^[0-9]+$ ]]; then
-    echo "$DISK_WARN must be a whole number"
+    echo "$DISK_WARN must be a whole number, got '$DISK_WARN'" 1>&2
     exit 2
 fi
 
@@ -37,7 +37,7 @@ check_memory() {
     local used_pct
     used_pct=$(awk '/^MemTotal/ {t=$2} /^MemAvailable/ {a=$2} END {printf "%d", (t-a)*100/t}' /proc/meminfo)
     if [[ "$used_pct" -gt "$MEM_WARN" ]]; then
-	echo "Memory    WARNING    used=$used_pct (limit: $MEM_WARN)"
+	echo "Memory    WARNING    used=$used_pct% (limit: $MEM_WARN)"
  	warnings=$((warnings + 1))
     else
 	echo "Memory    OK    used=$used_pct%"
@@ -45,12 +45,12 @@ check_memory() {
 }
 
 check_disk() {
-    local fs type size used avail use_pct mount pct
-    while read -r fs type size used avail use_pct mount; do
+    local use_pct mount pct
+    while read -r _ _ _ _ _ use_pct mount; do
 	[[ "$mount" == /usr/lib/wsl/* ]] && continue
 	pct="${use_pct%\%}"
 	if [[ "$pct" -gt "$DISK_WARN" ]]; then
-	    echo "Disk    WARNING    $mount used=$pct% (limit: $DISK_WARN)" 1>&2
+	    echo "Disk    WARNING    $mount used=$pct% (limit: $DISK_WARN)"
 	    warnings=$((warnings + 1))
 	else
 	    echo "Disk    OK    $mount used=$pct%"
