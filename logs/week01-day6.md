@@ -31,7 +31,13 @@ Day spent on topics skipped earlier (SSH, jq, xargs) and on cleaning up the repo
 - **Broke: CPU check was comparing the rounded value 0.00 and never warned. Fixed by comparing raw numbers**
 - **Next: disk check, failed services, systemd timer**
 
-
-
 ## Next
 - xargs, server health report project.
+
+## 2026-12-09 – 2026-12-10
+- **Built:** disk check, failed services check, systemd service + 15-min OnCalendar timer.
+- **Learned:** df -T and -x for type filtering; continue in loops; systemctl --failed; OnCalendar timer set; timer starts the service with the same name.
+- **Broke:** used a broken service on purpose, and the report caught it.
+- **Broke:** tried to filter mount types with an if statement, but lines still printed OK. Fixed with df -x.
+- **Next:** README, PR.
+
